@@ -1,6 +1,6 @@
-
+﻿
 /* =====================================
-   PÁGINA DE LIVROS
+   PÃGINA DE LIVROS
 ===================================== */
 
 .pagina-livros {
@@ -11,7 +11,7 @@
     color: #f8fafc;
 }
 
-/* CABEÇALHO */
+/* CABEÃ‡ALHO */
 
 .livros-cabecalho {
     display: flex;
@@ -31,7 +31,7 @@
 
 .livros-cabecalho p {
     margin: 0;
-    color: #8995a8;
+    color: var(--text-secondary);
     font-size: 14px;
     line-height: 1.5;
 }
@@ -84,7 +84,7 @@
 }
 
 .livros-pesquisa input::placeholder {
-    color: #718096;
+    color: #9aa8bd;
 }
 
 .livros-pesquisa input:hover,
@@ -133,7 +133,7 @@
     border-radius: 12px;
     background: #0d1522;
 
-    color: #8995a8;
+    color: var(--text-secondary);
     font-size: 14px;
     text-align: center;
 }

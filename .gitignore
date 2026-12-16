@@ -40,7 +40,6 @@ Thumbs.db
 desktop.ini
 package-backup.json
 package-lock-backup.json
-teste-backup.mjs
 package.zip
 # IDEs e Ferramentas de Desenvolvimento
 .idea/
@@ -59,12 +58,22 @@ package.zip
 .classpath
 .settings/
 
-electron/
-
 # Testes e Cobertura
 coverage/
 .nyc_output/
 .jest/
 
-/release/*
-!/release/*.exe
+# Instaladores e pacotes gerados
+/release-neutralino/
+/release-host/
+/.cache/
+
+# Neutralinojs: binários baixados por "neu update" e artefatos de execução
+/bin/
+/.tmp/
+/.storage/
+neutralinojs.log
+neutralino.config.json.bak
+
+# Projeto local não relacionado ao PerastroLib
+/the-100/

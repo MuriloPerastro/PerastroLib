@@ -3,6 +3,11 @@ import { useParams, useNavigate } from 'react-router'
 import { useBiblioteca } from '../context/BibliotecaContext'
 import '../styles/emprestimo.css'
 
+// Fora do componente para não ser confundido com cálculo de renderização.
+function gerarId() {
+    return Date.now()
+}
+
 function Emprestimo() {
 
     const { id } = useParams()
@@ -38,14 +43,6 @@ function Emprestimo() {
 
         return `${ano}-${mes}-${dia}`
     }
-    function formatarDataBrasileira(data) {
-    const dia = String(data.getDate()).padStart(2, '0')
-    const mes = String(data.getMonth() + 1).padStart(2, '0')
-    const ano = data.getFullYear()
-
-    return `${dia}/${mes}/${ano}`
-}
-
     const dataHoje = formatarData(hoje)
 
     const limite = new Date(hoje)
@@ -127,7 +124,7 @@ function Emprestimo() {
         diaSemana === 0 ||
         diaSemana === 6
     ) {
-        setErro('Escolha uma data útil dentro do limite de dois meses.')
+        setErro('Escolha uma data útil dentro do limite de 15 dias.')
         return
     }
 
@@ -137,7 +134,7 @@ function Emprestimo() {
     }
 
         const novoRegistro = {
-    id: Date.now(),
+    id: gerarId(),
 
     // Identificação original
     livroId: livro.id,

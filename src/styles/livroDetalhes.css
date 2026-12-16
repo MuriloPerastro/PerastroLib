@@ -1,6 +1,6 @@
-
+﻿
 /* ========================================
-   PÁGINA DE DETALHES DO LIVRO
+   PÃGINA DE DETALHES DO LIVRO
 ======================================== */
 
 .detalhes-livro {
@@ -14,7 +14,7 @@
 }
 
 /* ========================================
-   BOTÃO VOLTAR
+   BOTÃƒO VOLTAR
 ======================================== */
 
 .detalhes-voltar {
@@ -46,7 +46,7 @@
 }
 
 /* ========================================
-   CONTEÚDO PRINCIPAL
+   CONTEÃšDO PRINCIPAL
 ======================================== */
 
 .detalhes-conteudo {
@@ -116,7 +116,7 @@
 }
 
 /* ========================================
-   INFORMAÇÕES DO LIVRO
+   INFORMAÃ‡Ã•ES DO LIVRO
 ======================================== */
 
 .detalhes-informacoes {
@@ -176,8 +176,8 @@
 }
 
 .detalhes-status.disponivel {
-    background: rgba(16, 185, 129, 0.15);
-    color: var(--success);
+    background: rgba(52, 211, 153, 0.15);
+    color: var(--success-text);
 }
 
 .detalhes-status.emprestado {
@@ -216,7 +216,7 @@
 }
 
 /* ========================================
-   LOCALIZAÇÃO FÍSICA
+   LOCALIZAÃ‡ÃƒO FÃSICA
 ======================================== */
 
 .detalhes-localizacao {
@@ -285,7 +285,7 @@
 }
 
 /* ========================================
-   BOTÕES DE AÇÃO
+   BOTÃ•ES DE AÃ‡ÃƒO
 ======================================== */
 
 .detalhes-acoes {
@@ -334,7 +334,10 @@
 }
 
 .botao-emprestimo:disabled {
-    opacity: 0.45;
+    background: #1e293b;
+    border-color: #3a4a62;
+    color: #b6c4d8;
+    opacity: 1;
     cursor: not-allowed;
 }
 
@@ -365,7 +368,7 @@
 }
 
 /* ========================================
-   FORMULÁRIO DE EDIÇÃO
+   FORMULÃRIO DE EDIÃ‡ÃƒO
 ======================================== */
 
 .form-edicao-livro {
@@ -481,7 +484,7 @@
 
 .form-edicao-livro input::placeholder,
 .form-edicao-livro textarea::placeholder {
-    color: #718096;
+    color: #9aa8bd;
 }
 
 .form-edicao-livro input:focus,
@@ -501,6 +504,89 @@
     font-size: 11px;
 }
 
+/* CAPA NO FORMULÃRIO DE EDIÃ‡ÃƒO */
+
+.capa-edicao {
+    display: flex;
+    align-items: flex-start;
+    gap: 20px;
+
+    padding: 16px;
+
+    background: var(--background);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+}
+
+.capa-edicao-preview {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 120px;
+    height: 180px;
+    flex-shrink: 0;
+    overflow: hidden;
+
+    background: var(--surface-hover);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+
+    color: var(--text-secondary);
+    font-size: 12px;
+}
+
+.capa-edicao-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.capa-edicao-acoes {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+
+    min-width: 0;
+}
+
+.botao-escolher-capa,
+.botao-remover-capa {
+    padding: 10px 16px;
+
+    border-radius: 8px;
+    border: 1px solid var(--border);
+
+    font-family: var(--font-main);
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.botao-escolher-capa {
+    color: white;
+    background: var(--primary);
+    border-color: var(--primary);
+}
+
+.botao-escolher-capa:hover {
+    filter: brightness(1.08);
+}
+
+.botao-remover-capa {
+    color: #fca5a5;
+    background: transparent;
+    border-color: #7f1d1d;
+}
+
+.botao-remover-capa:hover {
+    color: white;
+    background: #7f1d1d;
+}
+
 .form-edicao-livro .formulario-acoes {
     grid-column: 1 / -1;
 
@@ -517,7 +603,7 @@
 }
 
 /* ========================================
-   HISTÓRICO DE EMPRÉSTIMOS
+   HISTÃ“RICO DE EMPRÃ‰STIMOS
 ======================================== */
 
 .detalhes-historico {
@@ -577,11 +663,11 @@
 .registro-devolver {
     padding: 9px 12px;
 
-    background: rgba(16, 185, 129, 0.12);
-    border: 1px solid rgba(16, 185, 129, 0.4);
+    background: rgba(52, 211, 153, 0.12);
+    border: 1px solid rgba(52, 211, 153, 0.45);
     border-radius: 7px;
 
-    color: var(--success);
+    color: var(--success-text);
     font-family: inherit;
     font-size: 12px;
     font-weight: 600;
@@ -591,8 +677,9 @@
 }
 
 .registro-devolver:hover {
-    background: var(--success);
-    color: white;
+    background: #065f46;
+    border-color: var(--success-text);
+    color: #ecfdf5;
 }
 
 .registro-status {
@@ -608,8 +695,8 @@
 }
 
 .registro-status.status-devolvido {
-    background: rgba(16, 185, 129, 0.12);
-    color: var(--success);
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--success-text);
 }
 
 .registro-status.status-andamento {
@@ -629,7 +716,7 @@
 }
 
 /* ========================================
-   LIVRO NÃO ENCONTRADO
+   LIVRO NÃƒO ENCONTRADO
 ======================================== */
 
 .livro-nao-encontrado {
@@ -658,7 +745,7 @@
 }
 
 /* ========================================
-   ANIMAÇÃO
+   ANIMAÃ‡ÃƒO
 ======================================== */
 
 @keyframes aparecerFormulario {
@@ -740,6 +827,25 @@
 
     .campo-edicao.campo-largo {
         grid-column: auto;
+    }
+
+    .capa-edicao {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .capa-edicao-preview {
+        width: 100%;
+        height: 220px;
+    }
+
+    .capa-edicao-acoes {
+        align-items: stretch;
+    }
+
+    .botao-escolher-capa,
+    .botao-remover-capa {
+        text-align: center;
     }
 
     .form-edicao-livro .formulario-acoes {

@@ -1,4 +1,4 @@
-.pagina-geral{
+﻿.pagina-geral{
     padding: 40px 5%;
     min-height: calc(100vh - 76px);
 }
@@ -10,7 +10,7 @@
 
 .pagina-geral > p{
     margin-top: 8px;
-    color: #8995a8;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 
@@ -39,7 +39,7 @@
 }
 
 .pagina-vazia p{
-    color: #8995a8;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 
@@ -63,7 +63,7 @@
 }
 
 .pessoa-resumo-card span {
-    color: #8995a8;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 
@@ -97,7 +97,7 @@
 }
 
 .pessoas-filtros input::placeholder {
-    color: #8995a8;
+    color: var(--text-secondary);
 }
 
 .pessoas-filtros input:focus {
@@ -114,7 +114,7 @@
     background-color: #111a29;
     border: 1px solid #202c3e;
     border-radius: 8px;
-    color: #8995a8;
+    color: var(--text-secondary);
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
@@ -183,7 +183,7 @@
 }
 
 .pessoa-dados p {
-    color: #8995a8;
+    color: var(--text-secondary);
     font-size: 12px;
     margin-top: 4px;
     overflow-wrap: anywhere;
@@ -203,7 +203,7 @@
     grid-column: 1 / -1;
     padding: 35px;
     text-align: center;
-    color: #8995a8;
+    color: var(--text-secondary);
     background-color: #111a29;
     border: 1px solid #202c3e;
     border-radius: 12px;
@@ -261,7 +261,7 @@
 }
 
 .registro-resumo-card span {
-    color: #8995a8;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 
@@ -295,7 +295,7 @@
 }
 
 .registros-filtros input::placeholder {
-    color: #8995a8;
+    color: var(--text-secondary);
 }
 
 .registros-filtros input:focus {
@@ -313,7 +313,7 @@
     background-color: #111a29;
     border: 1px solid #202c3e;
     border-radius: 8px;
-    color: #8995a8;
+    color: var(--text-secondary);
     font-family: inherit;
     font-size: 13px;
     cursor: pointer;
@@ -393,7 +393,7 @@
 }
 
 .registro-dados span {
-    color: #8995a8;
+    color: var(--text-secondary);
     font-size: 12px;
 }
 
@@ -409,7 +409,7 @@
 }
 
 .registro-datas span {
-    color: #8995a8;
+    color: var(--text-secondary);
     font-size: 11px;
 }
 
@@ -438,13 +438,13 @@
 
 .status-devolvido {
     background-color: #064e3b;
-    color: #10b981;
+    color: var(--success-text);
 }
 
 .registros-vazio {
     padding: 35px;
     text-align: center;
-    color: #8995a8;
+    color: var(--text-secondary);
     background-color: #111a29;
     border: 1px solid #202c3e;
     border-radius: 12px;
@@ -487,7 +487,7 @@
         align-items: flex-start;
     }
 }
-/* Ações dos cards de pessoas */
+/* AÃ§Ãµes dos cards de pessoas */
 .pessoa-acoes {
     display: flex;
     align-items: center;
@@ -548,10 +548,10 @@
     justify-content: center;
     gap: 8px;
     padding: 10px 16px;
-    border: 1px solid #10b981;
+    border: 1px solid var(--success-text);
     border-radius: 8px;
-    background: rgba(16, 185, 129, 0.12);
-    color: #10b981;
+    background: rgba(52, 211, 153, 0.12);
+    color: var(--success-text);
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -559,8 +559,9 @@
 }
 
 .registro-devolver:hover {
-    background: #10b981;
-    color: #ffffff;
+    background: #065f46;
+    border-color: var(--success-text);
+    color: #ecfdf5;
 }
 
 /* =================================
@@ -611,7 +612,7 @@
 }
 
 /* =================================
-   EXCLUSÃO DE REGISTROS
+   EXCLUSÃƒO DE REGISTROS
 ================================= */
 
 .registro-excluir {
@@ -644,7 +645,7 @@
 }
 
 /* =================================
-   DASHBOARD PROVISÓRIO
+   DASHBOARD PROVISÃ“RIO
 ================================= */
 
 .dashboard-em-construcao {
@@ -688,7 +689,7 @@
 }
 
 .dashboard-em-construcao > span {
-    color: var(--primary);
+    color: var(--primary-text);
     font-size: 13px;
     line-height: 1.6;
 }
@@ -766,7 +767,7 @@ RESPONSIVIDADE
 
 .dashboard-indicador small {
     color: var(--text-secondary);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.5;
 }
 
@@ -794,57 +795,152 @@ RESPONSIVIDADE
     margin-bottom: 22px;
 }
 
-.dashboard-barra-item {
-    margin-bottom: 19px;
+/* Gráficos em SVG */
+
+.grafico-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
 }
 
-.dashboard-barra-legenda {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 8px;
+.grafico-grade {
+    stroke: #2f415c;
+    stroke-width: 1;
+    stroke-dasharray: 4 5;
+}
+
+.grafico-eixo {
+    fill: var(--text-secondary);
+    font-family: var(--font-main);
     font-size: 12px;
 }
 
-.dashboard-barra-legenda span {
-    color: var(--text-secondary);
+.grafico-rotulo {
+    fill: #dbe5f3;
+    font-family: var(--font-main);
+    font-size: 12px;
+}
+
+.grafico-valor {
+    fill: var(--text);
+    font-family: var(--font-main);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.grafico-coluna rect {
+    transition: opacity 0.2s ease;
+}
+
+.grafico-coluna:hover rect {
+    opacity: 0.85;
+}
+
+.grafico-barra-linha rect {
+    transition: filter 0.2s ease;
+}
+
+.grafico-barra-linha:hover rect[fill] {
+    filter: brightness(1.12);
+}
+
+.grafico-trilha {
+    fill: #1e2c42;
+}
+
+.grafico-valor-barra {
+    fill: var(--text);
+    font-family: var(--font-main);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.grafico-donut {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+}
+
+.grafico-donut-area {
+    flex: 0 0 190px;
+    width: 190px;
+    max-width: 100%;
+}
+
+.grafico-donut-svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.grafico-donut-trilha {
+    fill: none;
+    stroke: #1e2c42;
+    stroke-width: 28;
+}
+
+.grafico-donut-segmento {
+    transition: stroke-width 0.2s ease;
+}
+
+.grafico-donut-segmento:hover {
+    stroke-width: 34;
+}
+
+.grafico-donut-valor {
+    fill: var(--text);
+    font-family: var(--font-main);
+    font-size: 34px;
+    font-weight: 700;
+}
+
+.grafico-donut-rotulo {
+    fill: var(--text-secondary);
+    font-family: var(--font-main);
+    font-size: 12px;
+}
+
+.grafico-legenda {
+    flex: 1;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.grafico-legenda li {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr) auto auto;
+    align-items: center;
+    gap: 9px;
+    font-size: 13px;
+}
+
+.grafico-legenda-cor {
+    width: 12px;
+    height: 12px;
+    border-radius: 3px;
+}
+
+.grafico-legenda-nome {
+    color: #dbe5f3;
     overflow-wrap: anywhere;
 }
 
-.dashboard-barra-legenda strong {
+.grafico-legenda strong {
     color: var(--text);
-    flex-shrink: 0;
+    font-size: 13px;
 }
 
-.dashboard-barra-fundo {
-    width: 100%;
-    height: 9px;
-    overflow: hidden;
-    background: #202c3e;
-    border-radius: 20px;
-}
-
-.dashboard-barra {
-    height: 100%;
-    border-radius: 20px;
-    transition: width 0.4s ease;
-}
-
-.preenchimento-azul {
-    background: var(--primary);
-}
-
-.preenchimento-verde {
-    background: var(--success);
-}
-
-.preenchimento-roxo {
-    background: #a78bfa;
-}
-
-.preenchimento-amarelo {
-    background: var(--warning);
+.grafico-legenda small {
+    min-width: 38px;
+    color: var(--text-secondary);
+    font-size: 12px;
+    text-align: right;
 }
 
 .dashboard-vazio {
@@ -856,13 +952,24 @@ RESPONSIVIDADE
 
 .dashboard-nota {
     color: var(--text-secondary);
-    font-size: 11px;
+    font-size: 12px;
     line-height: 1.6;
 }
 
 @media (max-width: 750px) {
     .dashboard-graficos {
         grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .grafico-donut {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .grafico-donut-area {
+        align-self: center;
     }
 }
 

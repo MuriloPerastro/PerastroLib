@@ -1,12 +1,24 @@
-import { useRef, useState } from 'react'
+import { useMemo, useRef, useState } from 'react'
 import { useBiblioteca } from '../context/BibliotecaContext'
 import '../styles/configuracoes.css'
 import {
+    TAMANHO_MAXIMO_BYTES,
+    compactarCapasDosLivros,
     exportarArquivo,
     nomeArquivoBackup,
+    prepararLivrosParaBackup,
     serializarBackup,
     validarBackup
 } from '../utils/backup'
+import { ehDataUrlDeImagem } from '../utils/imagem'
+
+function formatarTamanho(bytes) {
+    if (bytes < 1024 * 1024) {
+        return `${Math.max(1, Math.round(bytes / 1024))} KB`
+    }
+
+    return `${(bytes / (1024 * 1024)).toFixed(1).replace('.', ',')} MB`
+}
 
 function Configuracoes() {
     const {
@@ -31,18 +43,62 @@ function Configuracoes() {
     const [editando, setEditando] = useState(null)
     const [nomeEdicao, setNomeEdicao] = useState('')
     const [processandoBackup, setProcessandoBackup] = useState(false)
+    const [otimizandoCapas, setOtimizandoCapas] = useState(false)
+    const [statusBackup, setStatusBackup] = useState('')
     const campoArquivoRef = useRef(null)
 
+    const resumoArmazenamento = useMemo(() => {
+        const capas = livros.filter(livro =>
+            ehDataUrlDeImagem(livro.capa)
+        ).length
+
+        return {
+            capas,
+            tamanho: new Blob([JSON.stringify(livros)]).size
+        }
+    }, [livros])
+
     async function exportarBackup() {
+        if (processandoBackup || otimizandoCapas) return
+
+        setProcessandoBackup(true)
+        setStatusBackup('Preparando as capas do backup...')
+
         try {
+            const {
+                livros: livrosComCapas,
+                capasIncluidas,
+                capasComFalha
+            } = await prepararLivrosParaBackup(livros, {
+                aoProgredir: (feitos, total) =>
+                    setStatusBackup(
+                        `Otimizando capas ${feitos} de ${total}...`
+                    )
+            })
+
+            setStatusBackup('Montando o arquivo de backup...')
+
             const texto = serializarBackup({
-                livros,
+                livros: livrosComCapas,
                 pessoas,
                 registros,
                 categorias,
                 config,
                 turmas
             })
+
+            const tamanho = new Blob([texto]).size
+
+            if (tamanho > TAMANHO_MAXIMO_BYTES) {
+                alert(
+                    `O backup ficou com ${formatarTamanho(tamanho)} e passou ` +
+                    `do limite de ${formatarTamanho(TAMANHO_MAXIMO_BYTES)}. ` +
+                    'Use "Otimizar capas do acervo" e tente novamente.'
+                )
+                return
+            }
+
+            setStatusBackup('Abrindo o diálogo para salvar...')
 
             const resultado = await exportarArquivo(texto, nomeArquivoBackup())
 
@@ -53,15 +109,35 @@ function Configuracoes() {
                 return
             }
 
-            alert('Backup exportado com sucesso!')
+            const linhas = [
+                'Backup exportado com sucesso!',
+                '',
+                `Capas incluídas: ${capasIncluidas}`,
+                `Tamanho do arquivo: ${formatarTamanho(tamanho)}`
+            ]
+
+            if (capasComFalha.length > 0) {
+                linhas.push(
+                    '',
+                    'Atenção: não foi possível incluir a capa de:',
+                    ...capasComFalha.map(titulo => `- ${titulo}`)
+                )
+            }
+
+            alert(linhas.join('\n'))
         } catch (erro) {
             console.error(erro)
             alert('Não foi possível exportar o backup.')
+        } finally {
+            setProcessandoBackup(false)
+            setStatusBackup('')
         }
     }
 
     // Valida primeiro, confirma depois e só então substitui os dados.
-    function processarTextoDoBackup(texto) {
+    // Antes de gravar, recompacta as capas de backups antigos para que
+    // elas não ocupem espaço desnecessário no computador.
+    async function processarTextoDoBackup(texto) {
         const resultado = validarBackup(texto)
 
         if (!resultado.ok) {
@@ -82,21 +158,59 @@ function Configuracoes() {
 
         if (!confirmar) return
 
+        let dadosParaRestaurar = dados
+        let avisoCapas = ''
+
         try {
-            restaurarDados(dados)
-            setNomeEscola(dados.config.nomeEscola)
-            alert('Backup restaurado com sucesso!')
+            const possuiCapas = dados.livros.some(livro =>
+                ehDataUrlDeImagem(livro.capa)
+            )
+
+            if (possuiCapas) {
+                setStatusBackup('Otimizando as capas do backup...')
+
+                const otimizadas = await compactarCapasDosLivros(
+                    dados.livros,
+                    {
+                        aoProgredir: (feitos, total) =>
+                            setStatusBackup(
+                                `Otimizando capas ${feitos} de ${total}...`
+                            )
+                    }
+                )
+
+                dadosParaRestaurar = {
+                    ...dados,
+                    livros: otimizadas.livros
+                }
+
+                if (otimizadas.bytesEconomizados > 0) {
+                    avisoCapas =
+                        `\n\nCapas otimizadas: ${otimizadas.capasOtimizadas}.` +
+                        ` Espaço economizado: ${formatarTamanho(
+                            otimizadas.bytesEconomizados
+                        )}.`
+                }
+            }
+
+            setStatusBackup('Restaurando os dados...')
+
+            restaurarDados(dadosParaRestaurar)
+            setNomeEscola(dadosParaRestaurar.config.nomeEscola)
+            alert('Backup restaurado com sucesso!' + avisoCapas)
         } catch (erro) {
             console.error(erro)
             alert(
                 'Não foi possível restaurar o backup. ' +
                 'Seus dados anteriores foram mantidos.'
             )
+        } finally {
+            setStatusBackup('')
         }
     }
 
     async function importarBackup() {
-        if (processandoBackup) return
+        if (processandoBackup || otimizandoCapas) return
 
         if (window.perastroDesktop?.importarBackup) {
             setProcessandoBackup(true)
@@ -111,9 +225,10 @@ function Configuracoes() {
                     return
                 }
 
-                processarTextoDoBackup(resultado.conteudo)
+                await processarTextoDoBackup(resultado.conteudo)
             } finally {
                 setProcessandoBackup(false)
+                setStatusBackup('')
             }
 
             return
@@ -129,11 +244,68 @@ function Configuracoes() {
 
         if (!arquivo) return
 
+        setProcessandoBackup(true)
+
         try {
-            processarTextoDoBackup(await arquivo.text())
+            await processarTextoDoBackup(await arquivo.text())
         } catch (erro) {
             console.error(erro)
             alert('Não foi possível ler o arquivo selecionado.')
+        } finally {
+            setProcessandoBackup(false)
+            setStatusBackup('')
+        }
+    }
+
+    async function otimizarCapas() {
+        if (otimizandoCapas || processandoBackup) return
+
+        const capasEmBase64 = livros.filter(livro =>
+            ehDataUrlDeImagem(livro.capa)
+        ).length
+
+        if (capasEmBase64 === 0) {
+            alert('Nenhuma capa em base64 para otimizar.')
+            return
+        }
+
+        const confirmar = window.confirm(
+            `Otimizar ${capasEmBase64} capa(s)?\n\n` +
+            'As imagens serão redimensionadas e comprimidas, mantendo boa ' +
+            'qualidade para exibição. O acervo e os próximos backups ficarão menores.'
+        )
+
+        if (!confirmar) return
+
+        setOtimizandoCapas(true)
+        setStatusBackup('Preparando a otimização das capas...')
+
+        try {
+            const resultado = await compactarCapasDosLivros(livros, {
+                aoProgredir: (feitos, total) =>
+                    setStatusBackup(
+                        `Otimizando capas ${feitos} de ${total}...`
+                    )
+            })
+
+            setLivros(resultado.livros)
+
+            if (resultado.capasOtimizadas === 0) {
+                alert('As capas já estão otimizadas.')
+            } else {
+                alert(
+                    `Capas otimizadas: ${resultado.capasOtimizadas}\n` +
+                    `Espaço economizado: ${formatarTamanho(
+                        resultado.bytesEconomizados
+                    )}`
+                )
+            }
+        } catch (erro) {
+            console.error(erro)
+            alert('Não foi possível otimizar as capas.')
+        } finally {
+            setOtimizandoCapas(false)
+            setStatusBackup('')
         }
     }
 
@@ -464,6 +636,7 @@ function Configuracoes() {
                     <strong>Exportar</strong> cria uma cópia de segurança
                     de todos os dados da biblioteca: livros, pessoas,
                     registros, categorias, turmas e configurações.
+                    As capas dos livros também são incluídas no arquivo.
                 </p>
 
                 <p>
@@ -478,17 +651,42 @@ function Configuracoes() {
                     ele contém dados pessoais dos leitores.
                 </p>
 
+                <p className="configuracoes-armazenamento">
+                    <strong>Armazenamento atual:</strong>{' '}
+                    {resumoArmazenamento.capas} capa(s) salvas em base64,
+                    ocupando aproximadamente{' '}
+                    {formatarTamanho(resumoArmazenamento.tamanho)} no acervo.
+                    {' '}Capas antigas podem ser recompactadas para liberar espaço.
+                </p>
+
                 <div className="configuracoes-backup-acoes">
-                    <button type="button" onClick={exportarBackup}>
-                        Exportar backup
+                    <button
+                        type="button"
+                        onClick={exportarBackup}
+                        disabled={processandoBackup || otimizandoCapas}
+                    >
+                        {processandoBackup
+                            ? 'Preparando backup...'
+                            : 'Exportar backup'}
                     </button>
 
                     <button
                         type="button"
                         onClick={importarBackup}
-                        disabled={processandoBackup}
+                        disabled={processandoBackup || otimizandoCapas}
                     >
                         Importar backup
+                    </button>
+
+                    <button
+                        type="button"
+                        className="botao-editar"
+                        onClick={otimizarCapas}
+                        disabled={processandoBackup || otimizandoCapas}
+                    >
+                        {otimizandoCapas
+                            ? 'Otimizando capas...'
+                            : 'Otimizar capas do acervo'}
                     </button>
 
                     <input
@@ -499,6 +697,12 @@ function Configuracoes() {
                         hidden
                     />
                 </div>
+
+                {statusBackup && (
+                    <p className="configuracoes-status" role="status">
+                        {statusBackup}
+                    </p>
+                )}
             </section>
         </main>
     )

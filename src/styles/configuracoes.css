@@ -158,6 +158,25 @@
 }
 
 .configuracoes-card button:disabled {
-    opacity: 0.6;
+    background: #1e293b;
+    border: 1px solid #3a4a62;
+    color: #b6c4d8;
+    opacity: 1;
     cursor: not-allowed;
+}
+
+.configuracoes-armazenamento {
+    padding: 12px 14px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--background);
+}
+
+.configuracoes-status {
+    margin-top: 14px;
+    padding: 10px 14px;
+    border-left: 3px solid var(--primary);
+    border-radius: 6px;
+    background: var(--background);
+    color: var(--text);
 }

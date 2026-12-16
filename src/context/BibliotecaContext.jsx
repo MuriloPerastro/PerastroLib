@@ -154,6 +154,8 @@ export function BibliotecaProvider({ children }) {
     )
 }
 
+// O provider e o hook convivem no mesmo arquivo por simplicidade.
+// eslint-disable-next-line react-refresh/only-export-components
 export function useBiblioteca() {
     return useContext(BibliotecaContext)
 }

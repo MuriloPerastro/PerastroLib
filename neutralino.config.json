@@ -1,0 +1,56 @@
+{
+  "applicationId": "com.perastrolib.app",
+  "version": "1.0.0",
+  "applicationName": "PerastroLib",
+  "author": "Murilo Perastro <muriloperastro@gmail.com>",
+  "description": "Sistema de gerenciamento de biblioteca escolar",
+  "copyright": "Copyright (c) 2026 Murilo Perastro",
+  "applicationIcon": "public/perastrolib-icon.png",
+  "defaultMode": "window",
+  "port": 45871,
+  "documentRoot": "/dist/",
+  "url": "/",
+  "enableServer": true,
+  "enableNativeAPI": true,
+  "singlePageServe": true,
+  "tokenSecurity": "one-time",
+  "dataLocation": "system",
+  "storageLocation": "system",
+  "nativeAllowList": [
+    "app.*",
+    "os.showSaveDialog",
+    "os.showOpenDialog",
+    "os.getPath",
+    "filesystem.readFile",
+    "filesystem.writeFile",
+    "filesystem.getStats",
+    "debug.*"
+  ],
+  "modes": {
+    "window": {
+      "title": "PerastroLib",
+      "width": 1400,
+      "height": 900,
+      "minWidth": 1000,
+      "minHeight": 650,
+      "center": true,
+      "icon": "/public/perastrolib-icon.png",
+      "injectGlobals": true,
+      "useLogicalPixels": true,
+      "useSavedState": true,
+      "newWindowPolicy": "browser",
+      "enableInspector": false
+    }
+  },
+  "cli": {
+    "binaryName": "perastrolib",
+    "resourcesPath": "/dist/",
+    "resourcesExclude": ".*\\.map$|.*\\.ico$",
+    "distributionPath": "/release-neutralino",
+    "binaryVersion": "6.11.0"
+  },
+  "logging": {
+    "enabled": true,
+    "writeToLogFile": true
+  }
+}

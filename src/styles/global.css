@@ -9,16 +9,27 @@
     /* Cores de destaque */
     --primary: #2563eb;
     --primary-hover: #1d4ed8;
+    --primary-text: #93c5fd;
     --success: #10b981;
+    --success-text: #34d399;
     --danger: #ef4444;
     --warning: #fbbf24;
 
     /* Textos */
     --text: #f8fafc;
-    --text-secondary: #8995a8;
+    --text-secondary: #b6c4d8;
 
     /* Bordas */
     --border: #202c3e;
+
+    /* Gráficos */
+    --chart-blue: #60a5fa;
+    --chart-green: #34d399;
+    --chart-amber: #fbbf24;
+    --chart-violet: #c4b5fd;
+    --chart-pink: #f472b6;
+    --chart-cyan: #22d3ee;
+    --chart-red: #f87171;
 
     /* Fonte */
     --font-main: 'Lora', serif;

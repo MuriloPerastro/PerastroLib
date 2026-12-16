@@ -1,4 +1,4 @@
-.acervo{
+﻿.acervo{
     padding: 40px 5%;
     min-height: calc(100vh - 76px);
 }
@@ -9,11 +9,11 @@
 }
 .acervo p{
     margin-top: 8px;
-    color: #8995a8;
+    color: var(--text-secondary);
     font-size: 14px;
 }
 
-/* PAINEL DE INFORMAÇÕES */
+/* PAINEL DE INFORMAÃ‡Ã•ES */
 
 .acervo-info{
     display: grid;
@@ -36,7 +36,7 @@
 }
 
 .info-label{
-    color:#8995a8;
+    color:var(--text-secondary);
     font-size: 14px;
 }
 
@@ -47,7 +47,7 @@
 }
 
 .info-description{
-    color:#8995a8;
+    color:var(--text-secondary);
     font-size: 12px;
 }
 
@@ -59,7 +59,7 @@
 }
 
 
-/* ÁREA DE PESQUISA E FILTROS */
+/* ÃREA DE PESQUISA E FILTROS */
 
 .acervo-filtros {
     display: flex;
@@ -93,14 +93,14 @@
 }
 
 .pesquisa input::placeholder {
-    color: #8995a8;
+    color: var(--text-secondary);
 }
 
 .pesquisa input:focus {
     border-color: #2563eb;
 }
 
-/* BOTÕES DE CATEGORIA */
+/* BOTÃ•ES DE CATEGORIA */
 
 .categorias {
     display: flex;
@@ -115,7 +115,7 @@
     border: 1px solid #202c3e;
     border-radius: 8px;
 
-    color: #8995a8;
+    color: var(--text-secondary);
     font-family: inherit;
     font-size: 13px;
 
@@ -162,7 +162,7 @@
 }
     
 .nenhum-livro{
-    color: #8995a8;
+    color: var(--text-secondary);
     padding: 30px 0;
     text-align: center;
     grid-column: 1 / -1;

@@ -2,6 +2,7 @@
 import { useState } from 'react'
 import { useParams, useNavigate } from 'react-router'
 import { useBiblioteca } from '../context/BibliotecaContext'
+import { processarCapa } from '../utils/imagem'
 import '../styles/livroDetalhes.css'
 
 function LivroDetalhes() {
@@ -30,7 +31,8 @@ function LivroDetalhes() {
     estante: '',
     secao: '',
     sinopse: '',
-    categorias: ''
+    categorias: '',
+    capa: ''
 })
 
     // Histórico de empréstimos deste livro
@@ -72,6 +74,7 @@ function LivroDetalhes() {
             cdd: livro.cdd || '',
             secao: livro.secao || '',
             sinopse: livro.sinopse || '',
+            capa: livro.capa || '',
             categorias: (
                 livro.categorias ||
                 [livro.categoria]
@@ -91,6 +94,26 @@ function LivroDetalhes() {
             ...dadosAtuais,
             [name]: value
         }))
+    }
+
+    // Substitui a capa por uma imagem nova, já redimensionada.
+    async function selecionarCapaEdicao(evento) {
+        const arquivo = evento.target.files?.[0]
+
+        evento.target.value = ''
+
+        if (!arquivo) return
+
+        try {
+            const novaCapa = await processarCapa(arquivo)
+
+            setDadosEdicao(dadosAtuais => ({
+                ...dadosAtuais,
+                capa: novaCapa
+            }))
+        } catch (erro) {
+            alert(erro.message)
+        }
     }
 
     // Salva as alterações do livro
@@ -150,6 +173,7 @@ function LivroDetalhes() {
                         sinopse: dadosEdicao.sinopse,
                         categorias: categoriasAtualizadas,
                         categoria: categoriasAtualizadas[0] || '',
+                        capa: dadosEdicao.capa,
                         disponibilidade:
                             emprestimosAtivos < novaQuantidade
                                 ? 'Disponível'
@@ -563,6 +587,60 @@ function LivroDetalhes() {
                                 rows="5"
                                 placeholder="Descreva o conteúdo do livro..."
                             />
+                        </div>
+
+                        <div className="campo-edicao campo-largo">
+                            <label htmlFor="capaEdicao">Capa do livro</label>
+
+                            <div className="capa-edicao">
+                                <div className="capa-edicao-preview">
+                                    {dadosEdicao.capa ? (
+                                        <img
+                                            src={dadosEdicao.capa}
+                                            alt={`Prévia da capa de ${dadosEdicao.titulo}`}
+                                        />
+                                    ) : (
+                                        <span>Sem capa</span>
+                                    )}
+                                </div>
+
+                                <div className="capa-edicao-acoes">
+                                    <label
+                                        htmlFor="capaEdicao"
+                                        className="botao-escolher-capa"
+                                    >
+                                        Escolher imagem
+                                    </label>
+
+                                    <input
+                                        id="capaEdicao"
+                                        type="file"
+                                        accept="image/*"
+                                        onChange={selecionarCapaEdicao}
+                                        hidden
+                                    />
+
+                                    {dadosEdicao.capa && (
+                                        <button
+                                            type="button"
+                                            className="botao-remover-capa"
+                                            onClick={() =>
+                                                setDadosEdicao(dadosAtuais => ({
+                                                    ...dadosAtuais,
+                                                    capa: ''
+                                                }))
+                                            }
+                                        >
+                                            Remover capa
+                                        </button>
+                                    )}
+
+                                    <small>
+                                        A imagem é redimensionada automaticamente
+                                        para ocupar menos espaço.
+                                    </small>
+                                </div>
+                            </div>
                         </div>
 
                         <div className="detalhes-acoes formulario-acoes">

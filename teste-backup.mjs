@@ -1,11 +1,13 @@
 import assert from 'node:assert/strict'
 import {
     criarBackup, serializarBackup, validarBackup,
-    restaurarNoArmazenamento, nomeArquivoBackup, CHAVES_ARMAZENAMENTO
+    restaurarNoArmazenamento, nomeArquivoBackup, CHAVES_ARMAZENAMENTO,
+    prepararLivrosParaBackup, compactarCapasDosLivros
 } from './src/utils/backup.js'
 
 let n = 0
 const ok = (nome, fn) => { fn(); n++; console.log('OK  ', nome) }
+const okAsync = async (nome, fn) => { await fn(); n++; console.log('OK  ', nome) }
 
 const dados = {
     livros: [{ id: 1, titulo: 'Dom Casmurro', autor: 'Machado', quantidade: 2, cdd: '869.3' }, { id: 2, titulo: 'X', autor: 'Y' }],
@@ -78,4 +80,46 @@ ok('histórico preservado: registros devolvidos e ativos idênticos', () => {
     const r = validarBackup(serializarBackup(dados))
     assert.deepEqual(r.dados.registros, dados.registros)
 })
+
+ok('capa em base64 é preservada no backup', () => {
+    const capa = 'data:image/webp;base64,UklGRg=='
+    const comCapa = structuredClone(dados)
+    comCapa.livros[0].capa = capa
+
+    const r = validarBackup(serializarBackup(comCapa))
+
+    assert.equal(r.ok, true)
+    assert.equal(r.dados.livros[0].capa, capa)
+})
+
+await okAsync('preparação do backup preserva livros sem capa', async () => {
+    let progresso = 0
+    const r = await prepararLivrosParaBackup(dados.livros, {
+        aoProgredir: () => progresso++
+    })
+
+    assert.equal(r.capasIncluidas, 0)
+    assert.deepEqual(r.capasComFalha, [])
+    assert.deepEqual(r.livros, dados.livros)
+    assert.equal(progresso, dados.livros.length)
+})
+
+await okAsync('otimização ignora capas que não são base64', async () => {
+    const livros = [
+        { id: 1, titulo: 'Sem capa' },
+        { id: 2, titulo: 'Capa por caminho', capa: '/assets/capas/x.jpg' }
+    ]
+
+    let progresso = 0
+    const r = await compactarCapasDosLivros(livros, {
+        aoProgredir: () => progresso++
+    })
+
+    assert.equal(r.capasOtimizadas, 0)
+    assert.equal(r.capasIgnoradas, 2)
+    assert.deepEqual(r.livros, livros)
+    assert.equal(r.bytesEconomizados, 0)
+    assert.equal(progresso, livros.length)
+})
+
 console.log(`\n${n} testes passaram`)

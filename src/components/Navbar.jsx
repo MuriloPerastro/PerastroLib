@@ -3,6 +3,7 @@ import { useState } from 'react'
 import { createPortal } from 'react-dom'
 import '../styles/navbar.css'
 import { useBiblioteca } from '../context/BibliotecaContext'
+import { processarCapa } from '../utils/imagem'
 function Navbar(){
     const {
     setPessoas,
@@ -165,27 +166,18 @@ function salvarLivro(evento) {
 
     alert('Livro cadastrado com sucesso!')
 }  
-function selecionarCapa(evento) {
+async function selecionarCapa(evento) {
     const arquivo = evento.target.files?.[0]
 
-    if (!arquivo) {
-        setCapaLivro('')
-        return
+    evento.target.value = ''
+
+    if (!arquivo) return
+
+    try {
+        setCapaLivro(await processarCapa(arquivo))
+    } catch (erro) {
+        alert(erro.message)
     }
-
-    if (!arquivo.type.startsWith('image/')) {
-        alert('Selecione um arquivo de imagem.')
-        evento.target.value = ''
-        return
-    }
-
-    const leitor = new FileReader()
-
-    leitor.onload = () => {
-        setCapaLivro(leitor.result)
-    }
-
-    leitor.readAsDataURL(arquivo)
 }
 
     return (
@@ -529,6 +521,19 @@ function selecionarCapa(evento) {
             accept="image/*"
             onChange={selecionarCapa}
         />
+
+        {capaLivro && (
+            <div className="capa-preview">
+                <img src={capaLivro} alt="Prévia da capa" />
+
+                <button
+                    type="button"
+                    onClick={() => setCapaLivro('')}
+                >
+                    Remover capa
+                </button>
+            </div>
+        )}
 
         <button type="submit" className="modal-salvar">
             Salvar Livro

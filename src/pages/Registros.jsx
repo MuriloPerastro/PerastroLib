@@ -1,6 +1,30 @@
 import { useState } from 'react'
 import '../styles/paginas.css'
 import { useBiblioteca } from '../context/BibliotecaContext'
+import {
+    GraficoBarrasHorizontais,
+    GraficoColunas,
+    GraficoDonut
+} from '../components/Graficos'
+
+const CORES_GRAFICO = {
+    azul: '#60a5fa',
+    verde: '#34d399',
+    ambar: '#fbbf24',
+    violeta: '#c4b5fd',
+    rosa: '#f472b6',
+    ciano: '#22d3ee'
+}
+
+const PALETA_CATEGORIAS = [
+    CORES_GRAFICO.azul,
+    CORES_GRAFICO.verde,
+    CORES_GRAFICO.ambar,
+    CORES_GRAFICO.violeta,
+    CORES_GRAFICO.rosa,
+    CORES_GRAFICO.ciano
+]
+
 function Registros(){
     const { registros, setRegistros, livros, setLivros, pessoas } = useBiblioteca()
     
@@ -219,13 +243,25 @@ const registrosComDados = registros.map(registro => {
 // Indicadores principais
 const totalEmprestimos = registros.length
 
-const totalAtivos = registros.filter(
-    registro => registro.status !== 'Devolvido'
+const totalEmAndamento = registros.filter(
+    registro => registro.status === 'Em andamento'
 ).length
+
+const totalAtrasados = registros.filter(
+    registro => registro.status === 'Atrasado'
+).length
+
+const totalAtivos = totalEmAndamento + totalAtrasados
 
 const totalDevolvidos = registros.filter(
     registro => registro.status === 'Devolvido'
 ).length
+
+const statusEmprestimos = [
+    { nome: 'Em andamento', quantidade: totalEmAndamento },
+    { nome: 'Atrasados', quantidade: totalAtrasados },
+    { nome: 'Devolvidos', quantidade: totalDevolvidos }
+]
 
 const totalLeitores = new Set(
     registros.map(registro => registro.pessoaId)
@@ -530,9 +566,9 @@ return (
             </article>
 
             <article className="dashboard-indicador">
-                <span>Em andamento</span>
+                <span>Em aberto</span>
                 <strong>{totalAtivos}</strong>
-                <small>Empréstimos não devolvidos</small>
+                <small>Em andamento ou atrasados</small>
             </article>
 
             <article className="dashboard-indicador">
@@ -557,8 +593,32 @@ return (
 
         </div>
 
-        {/* Livros e categorias */}
+        {/* Gráficos */}
         <div className="dashboard-graficos">
+
+            <article className="dashboard-painel">
+                <h3>Situação dos empréstimos</h3>
+                <p>Proporção entre registros em andamento, atrasados e devolvidos.</p>
+
+                {totalEmprestimos === 0 ? (
+                    <span className="dashboard-vazio">
+                        Ainda não existem empréstimos.
+                    </span>
+                ) : (
+                    <GraficoDonut
+                        dados={statusEmprestimos}
+                        cores={[
+                            CORES_GRAFICO.azul,
+                            CORES_GRAFICO.ambar,
+                            CORES_GRAFICO.verde
+                        ]}
+                        unidade="empréstimos"
+                        valorCentral={totalEmprestimos}
+                        legendaCentral="empréstimos"
+                        ariaLabel="Distribuição dos empréstimos por situação"
+                    />
+                )}
+            </article>
 
             <article className="dashboard-painel">
                 <h3>Livros mais emprestados</h3>
@@ -569,70 +629,37 @@ return (
                         Ainda não existem empréstimos.
                     </span>
                 ) : (
-                    livrosPopulares.map(item => {
-                        const maior = Math.max(
-                            1,
-                            ...livrosPopulares.map(livro => livro.quantidade)
-                        )
-
-                        return (
-                            <div className="dashboard-barra-item" key={item.nome}>
-                                <div className="dashboard-barra-legenda">
-                                    <span>{item.nome}</span>
-                                    <strong>{item.quantidade}</strong>
-                                </div>
-
-                                <div className="dashboard-barra-fundo">
-                                    <div
-                                        className="dashboard-barra preenchimento-azul"
-                                        style={{
-                                            width: `${item.quantidade / maior * 100}%`
-                                        }}
-                                    />
-                                </div>
-                            </div>
-                        )
-                    })
+                    <GraficoBarrasHorizontais
+                        dados={livrosPopulares}
+                        cor={CORES_GRAFICO.azul}
+                        unidade="empréstimos"
+                        ariaLabel="Livros mais emprestados"
+                    />
                 )}
             </article>
 
             <article className="dashboard-painel">
                 <h3>Categorias literárias populares</h3>
-                <p>O que a comunidade está lendo?</p>
+                <p>
+                    Categorias dos livros emprestados. Um mesmo empréstimo pode
+                    contar em mais de uma.
+                </p>
 
                 {categoriasPopulares.length === 0 ? (
                     <span className="dashboard-vazio">
                         Ainda não existem categorias nos empréstimos.
                     </span>
                 ) : (
-                    categoriasPopulares.map(item => {
-                        const maior = Math.max(
-                            1,
-                            ...categoriasPopulares.map(categoria => categoria.quantidade)
-                        )
-
-                        return (
-                            <div className="dashboard-barra-item" key={item.nome}>
-                                <div className="dashboard-barra-legenda">
-                                    <span>{item.nome}</span>
-                                    <strong>{item.quantidade}</strong>
-                                </div>
-
-                                <div className="dashboard-barra-fundo">
-                                    <div
-                                        className="dashboard-barra preenchimento-verde"
-                                        style={{
-                                            width: `${item.quantidade / maior * 100}%`
-                                        }}
-                                    />
-                                </div>
-                            </div>
-                        )
-                    })
+                    <GraficoDonut
+                        dados={categoriasPopulares}
+                        cores={PALETA_CATEGORIAS}
+                        unidade="menções"
+                        legendaCentral="menções"
+                        ariaLabel="Categorias literárias mais emprestadas"
+                    />
                 )}
             </article>
 
-            {/* Gênero da pessoa */}
             <article className="dashboard-painel">
                 <h3>Empréstimos por gênero da pessoa</h3>
                 <p>Distribuição dos registros por gênero informado.</p>
@@ -642,65 +669,31 @@ return (
                         Ainda não existem dados.
                     </span>
                 ) : (
-                    emprestimosPorGenero.map(item => {
-                        const maior = Math.max(
-                            1,
-                            ...emprestimosPorGenero.map(genero => genero.quantidade)
-                        )
-
-                        return (
-                            <div className="dashboard-barra-item" key={item.nome}>
-                                <div className="dashboard-barra-legenda">
-                                    <span>{item.nome}</span>
-                                    <strong>{item.quantidade}</strong>
-                                </div>
-
-                                <div className="dashboard-barra-fundo">
-                                    <div
-                                        className="dashboard-barra preenchimento-roxo"
-                                        style={{
-                                            width: `${item.quantidade / maior * 100}%`
-                                        }}
-                                    />
-                                </div>
-                            </div>
-                        )
-                    })
+                    <GraficoColunas
+                        dados={emprestimosPorGenero}
+                        cor={CORES_GRAFICO.violeta}
+                        ariaLabel="Empréstimos por gênero da pessoa"
+                    />
                 )}
             </article>
 
-            {/* Faixas etárias */}
             <article className="dashboard-painel">
                 <h3>Leitura por faixa etária</h3>
                 <p>Empréstimos agrupados pela idade na retirada.</p>
 
-                {emprestimosPorIdade.map(item => {
-                    const maior = Math.max(
-                        1,
-                        ...emprestimosPorIdade.map(faixa => faixa.quantidade)
-                    )
-
-                    return (
-                        <div className="dashboard-barra-item" key={item.nome}>
-                            <div className="dashboard-barra-legenda">
-                                <span>{item.nome}</span>
-                                <strong>{item.quantidade}</strong>
-                            </div>
-
-                            <div className="dashboard-barra-fundo">
-                                <div
-                                    className="dashboard-barra preenchimento-amarelo"
-                                    style={{
-                                        width: `${item.quantidade / maior * 100}%`
-                                    }}
-                                />
-                            </div>
-                        </div>
-                    )
-                })}
+                {emprestimosPorIdade.every(item => item.quantidade === 0) ? (
+                    <span className="dashboard-vazio">
+                        Ainda não existem idades informadas nos registros.
+                    </span>
+                ) : (
+                    <GraficoColunas
+                        dados={emprestimosPorIdade}
+                        cor={CORES_GRAFICO.ambar}
+                        ariaLabel="Empréstimos por faixa etária"
+                    />
+                )}
             </article>
 
-            {/* Turmas */}
             <article className="dashboard-painel">
                 <h3>Turmas com mais empréstimos</h3>
                 <p>Participação das turmas na circulação de livros.</p>
@@ -710,30 +703,12 @@ return (
                         Não há turmas identificadas nos registros.
                     </span>
                 ) : (
-                    emprestimosPorTurma.map(item => {
-                        const maior = Math.max(
-                            1,
-                            ...emprestimosPorTurma.map(turma => turma.quantidade)
-                        )
-
-                        return (
-                            <div className="dashboard-barra-item" key={item.nome}>
-                                <div className="dashboard-barra-legenda">
-                                    <span>{item.nome}</span>
-                                    <strong>{item.quantidade}</strong>
-                                </div>
-
-                                <div className="dashboard-barra-fundo">
-                                    <div
-                                        className="dashboard-barra preenchimento-azul"
-                                        style={{
-                                            width: `${item.quantidade / maior * 100}%`
-                                        }}
-                                    />
-                                </div>
-                            </div>
-                        )
-                    })
+                    <GraficoBarrasHorizontais
+                        dados={emprestimosPorTurma}
+                        cor={CORES_GRAFICO.verde}
+                        unidade="empréstimos"
+                        ariaLabel="Turmas com mais empréstimos"
+                    />
                 )}
             </article>
 
