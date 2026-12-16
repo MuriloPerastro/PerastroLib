@@ -86,7 +86,7 @@ function tamanhoDaPasta(pasta) {
 }
 
 const pacote = lerJson(join(raiz, 'package.json'))
-const versao = pacote.version ?? '1.0.0'
+const versao = pacote.version ?? '2.0.0'
 const nome = 'PerastroLib'
 
 const modoHost = process.argv.includes('--host')

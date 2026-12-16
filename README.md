@@ -61,7 +61,7 @@ Foi pensado para uma comunidade escolar de cerca de 300 pessoas, mas pode ser us
 Não precisa configurar ambiente de desenvolvimento nem ter internet.
 
 1. Acesse a página de [**Releases**](https://github.com/MuriloPerastro/PerastroLib/releases/latest).
-2. Baixe o instalador para Windows (`PerastroLib Setup 1.0.0.exe`, cerca de **1,8 MB**).
+2. Baixe o instalador para Windows (`PerastroLib Setup 2.0.0.exe`, cerca de **1,8 MB**).
 3. Execute o arquivo e siga as instruções de instalação.
 4. Abra o PerastroLib e informe o nome da sua instituição na configuração inicial.
 5. Cadastre turmas, livros e pessoas, e comece a registrar os empréstimos.
@@ -72,7 +72,7 @@ O aplicativo usa o **Microsoft Edge WebView2**, que já vem instalado no Windows
 > Os dados ficam armazenados **localmente** neste computador. Para trocar de máquina, reinstalar ou se proteger de falhas, use o [backup](#backup-dos-dados).
 
 > [!IMPORTANT]
-> O instalador ainda **não tem assinatura digital**, então alguns antivírus e o SmartScreen podem exibir alertas com arquivos novos. Baixe somente pelas Releases oficiais do GitHub e veja o plano em [Assinatura e antivírus](docs/12-assinatura-e-antivirus.md). Em computadores em que o runtime do Neutralino é bloqueado, existe a alternativa opcional `PerastroLib Setup 1.0.0-host.exe` (C# + WebView2), com a mesma interface e os mesmos dados.
+> O instalador ainda **não tem assinatura digital**, então alguns antivírus e o SmartScreen podem exibir alertas com arquivos novos. Baixe somente pelas Releases oficiais do GitHub e veja o plano em [Assinatura e antivírus](docs/12-assinatura-e-antivirus.md). Em computadores em que o runtime do Neutralino é bloqueado, existe a alternativa opcional `PerastroLib Setup 2.0.0-host.exe` (C# + WebView2), com a mesma interface e os mesmos dados.
 
 ---
 

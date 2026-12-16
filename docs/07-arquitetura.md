@@ -213,9 +213,9 @@ flowchart LR
     NEUB --> REL["release-neutralino/perastrolib/<br/>perastrolib-win_x64.exe + resources.neu"]
     REL --> NSIS["node scripts/gerar-instalador.mjs"]
     NSI["installer/instalador.nsi"] --> NSIS
-    NSIS --> EXE["release-neutralino/<br/>PerastroLib Setup 1.0.0.exe"]
+    NSIS --> EXE["release-neutralino/<br/>PerastroLib Setup 2.0.0.exe"]
     BUILD -. "opcional: npm run dist:host" .-> HOSTREL["release-host/<br/>PerastroLib.exe + WebView2 + app/"]
-    HOSTREL -.-> HOSTEXE["release-neutralino/<br/>PerastroLib Setup 1.0.0-host.exe"]
+    HOSTREL -.-> HOSTEXE["release-neutralino/<br/>PerastroLib Setup 2.0.0-host.exe"]
 ```
 
 ### Scripts
@@ -270,7 +270,7 @@ Em computadores em que o antivírus bloqueia o runtime do Neutralino, o projeto 
 npm run dist:host
 ```
 
-O comando gera `release-host/PerastroLib.exe` (host WinForms com WebView2) e o instalador `release-neutralino/PerastroLib Setup 1.0.0-host.exe`, usando o mesmo `installer/instalador.nsi` com a flag `/DHOST_BUILD`. O host serve o build em `http://127.0.0.1:45871/`, mantém a mesma origem e a mesma pasta de dados do aplicativo oficial e expõe a mesma ponte de backup.
+O comando gera `release-host/PerastroLib.exe` (host WinForms com WebView2) e o instalador `release-neutralino/PerastroLib Setup 2.0.0-host.exe`, usando o mesmo `installer/instalador.nsi` com a flag `/DHOST_BUILD`. O host serve o build em `http://127.0.0.1:45871/`, mantém a mesma origem e a mesma pasta de dados do aplicativo oficial e expõe a mesma ponte de backup.
 
 ## 9. Tamanho do instalador e do aplicativo
 
@@ -280,7 +280,7 @@ Medições de dezembro de 2026, com Neutralinojs 6.11.0 e WebView2 já instalado
 
 | Componente | Tamanho medido |
 | --- | --- |
-| **Instalador NSIS** | **1.849.918 bytes (~1,76 MiB)** |
+| **Instalador NSIS** | **1.850.643 bytes (~1,76 MiB)** |
 | Pasta instalada | **3.681.836 bytes (~3,51 MiB)** |
 | `PerastroLib.exe` (runtime Neutralino) | 2.596.352 bytes (~2,48 MiB) |
 | `resources.neu` (HTML, JS, CSS e assets) | 771.599 bytes (~0,74 MiB) |
@@ -292,7 +292,7 @@ Medições de dezembro de 2026, com Neutralinojs 6.11.0 e WebView2 já instalado
 | Versão | Instalador | Pasta instalada |
 | --- | --- | --- |
 | Primeira versão (navegador empacotado) | 103.709.135 bytes (~99 MiB) | 325.413.813 bytes (~310 MiB) |
-| **Neutralino (atual)** | **1.849.918 bytes (~1,76 MiB)** | **3.681.836 bytes (~3,51 MiB)** |
+| **Neutralino (atual)** | **1.850.643 bytes (~1,76 MiB)** | **3.681.836 bytes (~3,51 MiB)** |
 
 Redução aproximada:
 

@@ -10,7 +10,7 @@
 ; (node scripts/gerar-instalador.mjs --host).
 ;
 ; Para gerar manualmente:
-;   makensis /NOCD /INPUTCHARSET UTF8 /DAPP_VERSION=1.0.0 installer/instalador.nsi
+;   makensis /NOCD /INPUTCHARSET UTF8 /DAPP_VERSION=2.0.0 installer/instalador.nsi
 
 Unicode true
 SetCompressor /SOLID lzma
@@ -27,11 +27,11 @@ SetCompressorDictSize 16
 !define UNINST_REG "Software\Microsoft\Windows\CurrentVersion\Uninstall\PerastroLib"
 
 !ifndef APP_VERSION
-    !define APP_VERSION "1.0.0"
+    !define APP_VERSION "2.0.0"
 !endif
 
 !ifndef APP_VERSION_4
-    !define APP_VERSION_4 "1.0.0.0"
+    !define APP_VERSION_4 "2.0.0.0"
 !endif
 
 !ifndef APP_SIZE_KB

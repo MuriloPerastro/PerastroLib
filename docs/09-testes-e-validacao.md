@@ -134,7 +134,7 @@ Execução de dezembro de 2026, com Neutralinojs 6.11.0 e WebView2 158.0.4370.33
 | Dashboard | Gráficos de rosca, colunas e barras em SVG renderizados com dados fictícios, incluindo tooltips e estados vazios |
 | Contraste | Textos secundários, placeholders, badges e estados desabilitados revisados (WCAG AA) |
 | `npm run build:slim` | `perastrolib-win_x64.exe` + `resources.neu` gerados |
-| `npm run dist:slim` | Instalador NSIS com **1.849.918 bytes (~1,76 MiB)** |
+| `npm run dist:slim` | Instalador NSIS com **1.850.643 bytes (~1,76 MiB)** |
 | Pasta instalada | **3.681.836 bytes (~3,51 MiB)** |
 | Abertura da janela | Título `PerastroLib`, processo respondendo |
 | Persistência | `%APPDATA%\PerastroLib.exe\EBWebView\Default\Local Storage\leveldb` criado |

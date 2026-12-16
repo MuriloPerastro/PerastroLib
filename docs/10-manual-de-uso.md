@@ -6,7 +6,7 @@ Este manual é voltado para a equipe da biblioteca. Ele explica o uso diário do
 
 ## 1. Instalação
 
-1. Baixe o instalador `PerastroLib Setup 1.0.0.exe` na seção **Releases** do GitHub (cerca de **1,8 MB**).
+1. Baixe o instalador `PerastroLib Setup 2.0.0.exe` na seção **Releases** do GitHub (cerca de **1,8 MB**).
 2. Execute o arquivo e escolha a pasta de instalação (ou mantenha a padrão).
 3. O instalador cria atalhos na **Área de Trabalho** e no **Menu Iniciar**.
 4. Abra o PerastroLib pelo atalho.
@@ -195,7 +195,7 @@ No armazenamento local do aplicativo, dentro do perfil do usuário do Windows: `
 Não. O instalador e o desinstalador preservam a pasta `%APPDATA%\PerastroLib.exe`. Ainda assim, faça backup antes de qualquer manutenção.
 
 **O antivírus bloqueou o instalador ou o aplicativo.**
-O instalador oficial ainda não tem assinatura digital, então alguns antivírus podem exibir alertas com arquivos desconhecidos. Baixe somente pela página oficial de Releases do GitHub, prefira a versão mais recente e, se necessário, envie o arquivo para análise (falso positivo) conforme o [doc 12](12-assinatura-e-antivirus.md). Em computadores em que o runtime do Neutralino é bloqueado, existe a alternativa opcional `PerastroLib Setup 1.0.0-host.exe` (C# + WebView2), com a mesma interface e os mesmos dados.
+O instalador oficial ainda não tem assinatura digital, então alguns antivírus podem exibir alertas com arquivos desconhecidos. Baixe somente pela página oficial de Releases do GitHub, prefira a versão mais recente e, se necessário, envie o arquivo para análise (falso positivo) conforme o [doc 12](12-assinatura-e-antivirus.md). Em computadores em que o runtime do Neutralino é bloqueado, existe a alternativa opcional `PerastroLib Setup 2.0.0-host.exe` (C# + WebView2), com a mesma interface e os mesmos dados.
 
 **O aplicativo não abre e aparece uma mensagem sobre WebView2.**
 Instale o **Microsoft Edge WebView2 Runtime** pelo link oficial da Microsoft e abra o PerastroLib novamente.

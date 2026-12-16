@@ -1,7 +1,7 @@
 # Documento de requisitos — PerastroLib
 
 **Projeto:** PerastroLib — Sistema de Gerenciamento de Biblioteca Escolar  
-**Versão do documento:** 1.0 — dezembro de 2026  
+**Versão do documento:** 2.0 — dezembro de 2026  
 **Autor:** Murilo Perastro  
 **Licença:** MIT
 

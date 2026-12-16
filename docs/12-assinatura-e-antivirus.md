@@ -10,7 +10,7 @@ Este documento registra a situação atual da assinatura digital do PerastroLib,
 
 | Item | Situação |
 | --- | --- |
-| Instalador oficial (`release-neutralino/PerastroLib Setup 1.0.0.exe`) | Sem assinatura (`NotSigned`) |
+| Instalador oficial (`release-neutralino/PerastroLib Setup 2.0.0.exe`) | Sem assinatura (`NotSigned`) |
 | Runtime Neutralino empacotado (`perastrolib-win_x64.exe`) | Sem assinatura (binário upstream) |
 | Host opcional (`release-host/PerastroLib.exe` e instalador `...-host.exe`) | Sem assinatura |
 | Licença do projeto | MIT (compatível com programas de assinatura open source) |
@@ -46,10 +46,10 @@ O Windows SmartScreen e alguns antivírus usam a reputação do arquivo e do cer
 1. Conferir `package.json`, `neutralino.config.json` e `LICENSE` com o autor Murilo Perastro e a licença MIT.
 2. Rodar `npm ci`, `npx neu update`, `npm run lint`, `npm run test:backup` e `npm run dist`.
 3. Calcular o SHA-256 dos arquivos gerados (`Get-FileHash .\release-neutralino\*.exe -Algorithm SHA256`).
-4. Criar a tag `v1.0.0` e publicar no GitHub Releases:
-   - `PerastroLib Setup 1.0.0.exe` (instalador oficial);
+4. Criar a tag `v2.0.0` e publicar no GitHub Releases:
+   - `PerastroLib Setup 2.0.0.exe` (instalador oficial);
    - `resources.neu` e o pacote `perastrolib` (opcional, para quem prefere baixar o pacote direto);
-   - `PerastroLib Setup 1.0.0-host.exe` (alternativa opcional, se gerada com `npm run dist:host`);
+   - `PerastroLib Setup 2.0.0-host.exe` (alternativa opcional, se gerada com `npm run dist:host`);
    - arquivo `SHA256SUMS.txt` com os hashes.
 5. Divulgar na release que o instalador ainda não é assinado e que o código-fonte está público.
 
@@ -114,7 +114,7 @@ O instalador oficial copia o runtime upstream (`perastrolib-win_x64.exe`, renome
 
 - o instalador e o host C# podem receber assinatura do projeto;
 - o runtime do Neutralino depende de reputação, relatórios de falso positivo e do fato de o código-fonte estar público e reproduzível;
-- em computadores em que o antivírus bloqueia especificamente o runtime do Neutralino, a alternativa documentada é o instalador opcional `PerastroLib Setup 1.0.0-host.exe` (C# + WebView2), que usa a mesma interface e a mesma pasta de dados.
+- em computadores em que o antivírus bloqueia especificamente o runtime do Neutralino, a alternativa documentada é o instalador opcional `PerastroLib Setup 2.0.0-host.exe` (C# + WebView2), que usa a mesma interface e a mesma pasta de dados.
 
 ---
 
@@ -125,11 +125,11 @@ Use este texto (em inglês) nos formulários dos antivírus, preenchendo os dado
 ```text
 False positive report - PerastroLib
 
-File: PerastroLib Setup 1.0.0.exe
+File: PerastroLib Setup 2.0.0.exe
 SHA-256: <hash do instalador>
 Size: <tamanho em bytes>
 Also affected: PerastroLib.exe (Neutralino runtime, upstream binary renamed by the installer)
-Download: https://github.com/MuriloPerastro/PerastroLib/releases/tag/v1.0.0
+Download: https://github.com/MuriloPerastro/PerastroLib/releases/tag/v2.0.0
 Source code: https://github.com/MuriloPerastro/PerastroLib
 
 Description:
@@ -155,7 +155,7 @@ Campos extras que alguns fabricantes pedem:
 
 - **Categoria:** falso positivo / arquivo limpo sinalizado incorretamente.
 - **Sistema operacional:** Windows 10/11 x64.
-- **Versão do produto:** 1.0.0.
+- **Versão do produto:** 2.0.0.
 - **Detecção:** nome e ID exibidos pelo antivírus (tirar print da tela).
 - **Observação:** informar que existe uma versão opcional em C# + WebView2, também open source, e que os dados são locais.
 
@@ -181,10 +181,10 @@ Campos extras que alguns fabricantes pedem:
 
 ```powershell
 # Confere o SHA-256 publicado na release
-Get-FileHash ".\PerastroLib Setup 1.0.0.exe" -Algorithm SHA256
+Get-FileHash ".\PerastroLib Setup 2.0.0.exe" -Algorithm SHA256
 
 # Confere a assinatura digital (quando houver)
-Get-AuthenticodeSignature ".\PerastroLib Setup 1.0.0.exe" |
+Get-AuthenticodeSignature ".\PerastroLib Setup 2.0.0.exe" |
     Select-Object Status, StatusMessage, SignerCertificate
 ```
 

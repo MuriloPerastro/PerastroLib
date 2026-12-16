@@ -34,7 +34,7 @@ const pastaSaida = join(raiz, 'release-host')
 const pastaVariantes = join(raiz, 'release-neutralino', 'variantes')
 
 const pacote = JSON.parse(readFileSync(join(raiz, 'package.json'), 'utf8'))
-const versao = pacote.version ?? '1.0.0'
+const versao = pacote.version ?? '2.0.0'
 
 function falhar(mensagem) {
     console.error(`\n${mensagem}\n`)

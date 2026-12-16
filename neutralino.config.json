@@ -1,6 +1,6 @@
 {
   "applicationId": "com.perastrolib.app",
-  "version": "1.0.0",
+  "version": "2.0.0",
   "applicationName": "PerastroLib",
   "author": "Murilo Perastro <muriloperastro@gmail.com>",
   "description": "Sistema de gerenciamento de biblioteca escolar",
